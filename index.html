@@ -1,1 +1,266 @@
-pruba123
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fe en Movimiento</title>
+<style>
+:root{--azul:#145bb8;--claro:#edf4fc;--blanco:#fff;--texto:#203047}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--claro);color:var(--texto)}
+header{background:var(--azul);color:white;padding:17px;text-align:center;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:23px}header p{margin:5px 0 0;font-size:13px}
+nav{display:flex;justify-content:space-around;flex-wrap:wrap;background:white;padding:8px 3px;position:sticky;top:83px;z-index:4;box-shadow:0 2px 5px #0001}
+nav button{border:0;background:white;color:var(--azul);font-weight:bold;padding:9px 6px;font-size:12px}
+main{max-width:700px;margin:auto;padding:12px}.card{background:white;padding:17px;border-radius:13px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
+h2{color:var(--azul);font-size:20px;margin-top:0}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd6e4;border-radius:8px;font-size:15px}
+textarea{min-height:95px;resize:vertical}
+button.action{background:var(--azul);color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer;margin:5px 3px 5px 0}
+button.secondary{background:#e5effb;color:var(--azul)}button:disabled{opacity:.5}
+.hidden{display:none!important}.mensaje{padding:10px;border-radius:8px;margin:8px 0;background:#edf4fc;overflow-wrap:anywhere}
+.publicacion{border-bottom:1px solid #e6eaf0;padding:12px 0}
+.publicacion img,.publicacion video{width:100%;max-height:380px;object-fit:contain;border-radius:9px;margin-top:10px;background:#111}
+.fecha{font-size:12px;color:#718096}small{color:#66758a}#estado{font-size:13px}
+footer{text-align:center;padding:25px;color:#718096}
+</style>
+</head>
+<body>
+<header>
+<h1>💙 Fe en Movimiento</h1>
+<p>Una comunidad para compartir, ayudar y emprender</p>
+<div id="estado">Preparando la página...</div>
+</header>
+<nav>
+<button onclick="mostrar('inicio')">🏠 Inicio</button>
+<button onclick="mostrar('comunidad')">👥 Comunidad</button>
+<button onclick="mostrar('mercado')">🛍️ Mercado</button>
+<button onclick="mostrar('cuenta')">👤 Mi cuenta</button>
+</nav>
+<main>
+<section id="inicio" class="seccion">
+<div class="card"><h2>Bienvenidos a Fe en Movimiento</h2><p>Un espacio para compartir experiencias, ayudar a otros, publicar ideas y ofrecer productos y servicios.</p><p>¡Juntos podemos hacer una comunidad más fuerte!</p></div>
+<div class="card"><h2>Comienza aquí</h2><button class="action" onclick="mostrar('cuenta')">Registrarme o entrar</button><button class="action secondary" onclick="mostrar('comunidad')">Ver comunidad</button></div>
+</section>
+<section id="cuenta" class="seccion hidden">
+<div class="card" id="formularioCuenta">
+<h2>Crear una cuenta</h2>
+<input id="nombre" placeholder="Tu nombre" autocomplete="name">
+<input id="correo" type="email" placeholder="Correo electrónico" autocomplete="email">
+<input id="clave" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="new-password">
+<button class="action" onclick="registrar()">Registrarme</button><hr>
+<h2>Ya tengo una cuenta</h2>
+<input id="correoLogin" type="email" placeholder="Correo electrónico" autocomplete="email">
+<input id="claveLogin" type="password" placeholder="Contraseña" autocomplete="current-password">
+<button class="action" onclick="entrar()">Iniciar sesión</button>
+<button class="action secondary" onclick="recuperarClave()">Recuperar contraseña</button>
+<div id="mensajeCuenta" class="mensaje" aria-live="polite"></div>
+</div>
+<div class="card hidden" id="perfil"><h2>Mi cuenta</h2><p id="datosUsuario"></p><button class="action" onclick="salir()">Cerrar sesión</button></div>
+</section>
+<section id="comunidad" class="seccion hidden">
+<div class="card"><h2>Publicar en la comunidad</h2><p>Comparte un mensaje, una experiencia o una noticia.</p>
+<textarea id="textoComunidad" placeholder="¿Qué deseas compartir?"></textarea>
+<label for="archivoComunidad">Seleccionar fotografía:</label>
+<input type="file" id="archivoComunidad" accept="image/*">
+<label for="archivoComunidadVideo">Seleccionar video:</label>
+<input type="file" id="archivoComunidadVideo" accept="video/*,.mp4,.mov,.webm">
+<small>Fotografías: máximo 10 MB. Videos: máximo 50 MB.</small><button class="action" onclick="publicar('comunidad')">Publicar</button>
+<div id="mensajeComunidad" class="mensaje" aria-live="polite"></div></div>
+<div class="card"><h2>Publicaciones de la comunidad</h2><div id="listaComunidad">Inicia sesión para ver las publicaciones.</div></div>
+</section>
+<section id="mercado" class="seccion hidden">
+<div class="card"><h2>🛍️ Mercado comunitario</h2><p>Ofrece tus productos y comparte tus emprendimientos.</p>
+<input id="productoNombre" placeholder="Nombre del producto"><input id="productoPrecio" type="number" min="0" step="0.01" placeholder="Precio">
+<textarea id="productoDescripcion" placeholder="Descripción del producto"></textarea>
+<label for="archivoProducto">Seleccionar fotografía:</label>
+<input type="file" id="archivoProducto" accept="image/*">
+<label for="archivoProductoVideo">Seleccionar video:</label>
+<input type="file" id="archivoProductoVideo" accept="video/*,.mp4,.mov,.webm">
+<small>Fotografías: máximo 10 MB. Videos: máximo 50 MB.</small>
+<button class="action" onclick="publicar('mercado')">Publicar producto</button><div id="mensajeMercado" class="mensaje" aria-live="polite"></div></div>
+<div class="card"><h2>Productos publicados</h2><div id="listaMercado">Inicia sesión para ver los productos.</div></div>
+</section>
+</main>
+<footer>Fe en Movimiento 💙<br>Compartir, ayudar y crecer juntos.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* Configuración del proyecto Fe en Movimiento */
+const firebaseConfig = {
+  apiKey: "AIzaSyABWAb95sh7e51j6NlYioOSR6ZdUB8AMm4",
+  authDomain: "fe-y-movimiento.firebaseapp.com",
+  projectId: "fe-y-movimiento",
+  storageBucket: "fe-y-movimiento.firebasestorage.app",
+  messagingSenderId: "414007313110",
+  appId: "1:414007313110:web:a9e60b5386bac72021ff77"
+};
+
+/* Cloudinary: se conservan los datos que estaban en el código recibido. */
+const CLOUDINARY_CLOUD_NAME = "cgpu2mfe";
+const CLOUDINARY_UPLOAD_PRESET = "fe_en_movimiento";
+
+let auth=null, db=null, usuarioActual=null, publicaciones=[], cargando=false;
+function mensaje(id, texto){const el=document.getElementById(id);if(el)el.textContent=texto;}
+function traducirError(error){
+ const codigo=error.code||"";
+ const errores={
+ "auth/email-already-in-use":"Este correo ya está registrado.",
+ "auth/invalid-email":"El correo no es válido.",
+ "auth/weak-password":"La contraseña debe tener al menos 6 caracteres.",
+ "auth/user-not-found":"No existe una cuenta con ese correo.",
+ "auth/wrong-password":"Contraseña incorrecta.",
+ "auth/invalid-credential":"Correo o contraseña incorrectos.",
+ "auth/too-many-requests":"Demasiados intentos. Intenta más tarde.",
+ "auth/network-request-failed":"Problema de conexión a Internet.",
+ "permission-denied":"Firebase no permite esta operación. Hay que revisar las reglas de Firestore.",
+ "failed-precondition":"Firestore requiere revisar su configuración o índice."
+ };
+ return errores[codigo] || error.message || "Ocurrió un error. Intenta nuevamente.";
+}
+function mostrar(seccion){
+ document.querySelectorAll(".seccion").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(seccion).classList.remove("hidden");
+ if(seccion==="comunidad"||seccion==="mercado")cargarPublicaciones();
+}
+function iniciarFirebase(){
+ try{
+  if(!window.firebase){throw new Error("No se pudo cargar Firebase. Comprueba la conexión a Internet y vuelve a abrir la página.");}
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth(); db=firebase.firestore();
+  auth.onAuthStateChanged(async user=>{
+   usuarioActual=user;
+   const formulario=document.getElementById("formularioCuenta");
+   const perfil=document.getElementById("perfil");
+   if(user){
+    formulario.classList.add("hidden");perfil.classList.remove("hidden");
+    document.getElementById("datosUsuario").textContent="Nombre: "+(user.displayName||"Usuario")+" | Correo: "+user.email;
+    document.getElementById("estado").textContent="Conectado: "+(user.displayName||user.email);
+    await cargarPublicaciones();
+   }else{
+    formulario.classList.remove("hidden");perfil.classList.add("hidden");
+    document.getElementById("estado").textContent="Bienvenido. Inicia sesión para participar.";
+    document.getElementById("listaComunidad").textContent="Inicia sesión para ver las publicaciones.";
+    document.getElementById("listaMercado").textContent="Inicia sesión para ver los productos.";
+   }
+  },e=>{
+   document.getElementById("estado").textContent="Error de autenticación: "+traducirError(e);
+   mensaje("mensajeCuenta",traducirError(e));
+  });
+ }catch(e){
+  document.getElementById("estado").textContent="No se pudo iniciar Firebase.";
+  mensaje("mensajeCuenta",traducirError(e));
+ }
+}
+async function registrar(){
+ if(!auth||!db)return mensaje("mensajeCuenta","Firebase todavía no está conectado. Revisa el mensaje que aparece arriba.");
+ const nombre=document.getElementById("nombre").value.trim(), correo=document.getElementById("correo").value.trim(), clave=document.getElementById("clave").value;
+ if(!nombre||!correo||!clave)return mensaje("mensajeCuenta","Completa todos los campos.");
+ if(clave.length<6)return mensaje("mensajeCuenta","La contraseña debe tener al menos 6 caracteres.");
+ try{
+  mensaje("mensajeCuenta","Creando tu cuenta...");
+  const cred=await auth.createUserWithEmailAndPassword(correo,clave);
+  await cred.user.updateProfile({displayName:nombre});
+  await db.collection("usuarios").doc(cred.user.uid).set({nombre,correo,uid:cred.user.uid,creado:firebase.firestore.FieldValue.serverTimestamp()});
+  mensaje("mensajeCuenta","¡Cuenta creada correctamente!");
+ }catch(e){mensaje("mensajeCuenta",traducirError(e));}
+}
+async function entrar(){
+ if(!auth)return mensaje("mensajeCuenta","Firebase todavía no está conectado. Mira el mensaje que aparece arriba.");
+ const correo=document.getElementById("correoLogin").value.trim(), clave=document.getElementById("claveLogin").value;
+ if(!correo||!clave)return mensaje("mensajeCuenta","Escribe tu correo y contraseña.");
+ try{
+  mensaje("mensajeCuenta","Iniciando sesión...");
+  await auth.signInWithEmailAndPassword(correo,clave);
+  mensaje("mensajeCuenta","¡Bienvenido a Fe en Movimiento!");
+ }catch(e){mensaje("mensajeCuenta",traducirError(e));}
+}
+async function recuperarClave(){
+ if(!auth)return mensaje("mensajeCuenta","Firebase todavía no está conectado.");
+ const correo=document.getElementById("correoLogin").value.trim();
+ if(!correo)return mensaje("mensajeCuenta","Escribe tu correo en el campo de inicio de sesión.");
+ try{await auth.sendPasswordResetEmail(correo);mensaje("mensajeCuenta","Te enviamos un correo para recuperar tu contraseña.");}
+ catch(e){mensaje("mensajeCuenta",traducirError(e));}
+}
+async function salir(){if(auth)try{await auth.signOut();}catch(e){alert(traducirError(e));}}
+async function subirArchivo(archivo){
+ if(!archivo)return null;
+ if(CLOUDINARY_CLOUD_NAME.startsWith("PEGA_AQUI")||CLOUDINARY_UPLOAD_PRESET.startsWith("PEGA_AQUI"))throw new Error("La publicación de fotos y videos aún no está conectada. Primero podemos publicar texto.");
+ const video=archivo.type.startsWith("video/")||/\.(mp4|mov|webm)$/i.test(archivo.name);
+ if(!video&&!archivo.type.startsWith("image/"))throw new Error("Selecciona una imagen o un video válido.");
+ const limite=video?50*1024*1024:10*1024*1024;
+ const limiteTexto=video?"50 MB":"10 MB";
+ if(archivo.size>limite)throw new Error(`El ${video?"video":"archivo de imagen"} supera el límite de ${limiteTexto}.`);
+ const tipo=video?"video":"image", datos=new FormData();
+ datos.append("file",archivo);datos.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+ const respuesta=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${tipo}/upload`,{method:"POST",body:datos});
+ const resultado=await respuesta.json();
+ if(!respuesta.ok)throw new Error(resultado.error?.message||"No se pudo subir el archivo.");
+ return {url:resultado.secure_url,tipo};
+}
+async function publicar(tipo){
+ if(!usuarioActual){alert("Debes iniciar sesión para publicar.");mostrar("cuenta");return;}
+ if(cargando)return;
+ const mercado=tipo==="mercado";
+ const texto=document.getElementById(mercado?"productoDescripcion":"textoComunidad").value.trim();
+ const archivoFoto=document.getElementById(mercado?"archivoProducto":"archivoComunidad").files[0];
+ const archivoVideo=document.getElementById(mercado?"archivoProductoVideo":"archivoComunidadVideo").files[0];
+ const archivo=archivoVideo||archivoFoto;
+ const nombre=mercado?document.getElementById("productoNombre").value.trim():"";
+ const precio=mercado?document.getElementById("productoPrecio").value:"";
+ const destino=mercado?"mensajeMercado":"mensajeComunidad";
+ if(mercado&&!nombre)return mensaje(destino,"Escribe el nombre del producto.");
+ if(mercado&&precio!==""&&Number(precio)<0)return mensaje(destino,"El precio no puede ser negativo.");
+ if(!texto&&!archivo&&!nombre)return mensaje(destino,"Escribe algo o selecciona un archivo.");
+ cargando=true;
+ try{
+  mensaje(destino,"Preparando publicación...");
+  const multimedia=archivo?await subirArchivo(archivo):null;
+  const doc={uid:usuarioActual.uid,autor:usuarioActual.displayName||usuarioActual.email,tipo,texto,multimedia,creado:firebase.firestore.FieldValue.serverTimestamp()};
+  if(mercado){doc.producto=nombre;doc.precio=precio===""?null:Number(precio);}
+  await db.collection("publicaciones").add(doc);
+  mensaje(destino,"¡Publicación realizada correctamente!");
+  if(mercado){["productoNombre","productoPrecio","productoDescripcion","archivoProducto","archivoProductoVideo"].forEach(id=>document.getElementById(id).value="");}
+  else{document.getElementById("textoComunidad").value="";document.getElementById("archivoComunidad").value="";document.getElementById("archivoComunidadVideo").value="";}
+  await cargarPublicaciones();
+ }catch(e){mensaje(destino,traducirError(e));}
+ finally{cargando=false;}
+}
+async function cargarPublicaciones(){
+ if(!db||!usuarioActual)return;
+ try{
+  const consulta=await db.collection("publicaciones").orderBy("creado","desc").limit(50).get();
+  publicaciones=consulta.docs.map(d=>({id:d.id,...d.data()}));
+  pintarPublicaciones("comunidad");pintarPublicaciones("mercado");
+ }catch(e){
+  document.getElementById("listaComunidad").textContent="No se pudieron cargar las publicaciones: "+traducirError(e);
+  document.getElementById("listaMercado").textContent="No se pudieron cargar los productos: "+traducirError(e);
+ }
+}
+function pintarPublicaciones(tipo){
+ const cont=document.getElementById(tipo==="mercado"?"listaMercado":"listaComunidad");
+ const lista=publicaciones.filter(p=>p.tipo===tipo);cont.replaceChildren();
+ if(!lista.length){cont.textContent="Todavía no hay publicaciones. ¡Sé el primero!";return;}
+ lista.forEach(p=>{
+  const art=document.createElement("article");art.className="publicacion";
+  const autor=document.createElement("strong");autor.textContent=p.autor||"Miembro de la comunidad";art.appendChild(autor);
+  if(tipo==="mercado"){
+   const n=document.createElement("h3");n.textContent=p.producto||"Producto";art.appendChild(n);
+   if(p.precio!==null&&p.precio!==undefined){const pr=document.createElement("p");pr.textContent="Precio: "+p.precio;art.appendChild(pr);}
+  }
+  const t=document.createElement("p");t.textContent=p.texto||"";art.appendChild(t);
+  if(p.multimedia&&p.multimedia.url){
+   const m=document.createElement(p.multimedia.tipo==="video"?"video":"img");
+   if(m.tagName==="VIDEO"){m.controls=true;m.preload="metadata";}else{m.alt="Imagen de la publicación";m.loading="lazy";}
+   m.src=p.multimedia.url;art.appendChild(m);
+  }
+  const f=document.createElement("p");f.className="fecha";f.textContent=p.creado&&p.creado.toDate?p.creado.toDate().toLocaleString("es"):"Publicación reciente";art.appendChild(f);
+  cont.appendChild(art);
+ });
+}
+iniciarFirebase();
+</script>
+</body>
+</html>
